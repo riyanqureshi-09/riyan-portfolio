@@ -1561,3 +1561,290 @@ h1, h2, h3, p, a, .skill-chip {
   display: block;
   border-radius: inherit;
 }
+/* INTERACTIVE PORTFOLIO DETAILS */
+.skill-chip {
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+.skill-chip:focus-visible,
+.project-card:focus-visible,
+.detail-modal button:focus-visible,
+.detail-modal a:focus-visible {
+  outline: 2px solid var(--green-light);
+  outline-offset: 4px;
+}
+.project-card {
+  width: 100%;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.project-card .project-arrow {
+  flex-shrink: 0;
+}
+.project-card:hover .project-arrow {
+  color: var(--green-light);
+  transform: translate(3px, -3px);
+}
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+.linkedin-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.detail-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0, 5, 3, .84);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  animation: detailFadeIn .2s ease both;
+}
+.detail-modal {
+  position: relative;
+  width: min(820px, 100%);
+  max-height: min(88vh, 900px);
+  overflow-y: auto;
+  padding: clamp(24px, 5vw, 48px);
+  border: 1px solid rgba(0, 245, 138, .32);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(7, 24, 17, .98), rgba(2, 10, 7, .99));
+  box-shadow: 0 0 70px rgba(0, 245, 138, .12), 0 24px 90px rgba(0, 0, 0, .55);
+  color: #f5fff9;
+  scrollbar-color: rgba(0, 245, 138, .5) transparent;
+}
+.detail-close {
+  position: sticky;
+  float: right;
+  top: 0;
+  z-index: 2;
+  width: 38px;
+  height: 38px;
+  margin: -8px -8px 8px 12px;
+  border: 1px solid rgba(0, 245, 138, .3);
+  border-radius: 50%;
+  background: rgba(0, 245, 138, .08);
+  color: var(--green-light);
+  font-size: 27px;
+  line-height: 1;
+  cursor: pointer;
+}
+.detail-modal h2 {
+  margin: 12px 0 14px;
+  font-size: clamp(30px, 5vw, 48px);
+  line-height: 1.08;
+  letter-spacing: -.04em;
+}
+.detail-modal h2 span {
+  color: var(--green-light);
+}
+.detail-modal h3 {
+  margin: 28px 0 12px;
+  color: var(--green-light);
+  font-size: 13px;
+  letter-spacing: .14em;
+}
+.detail-modal p,
+.detail-list {
+  color: #b8c9c0;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.detail-lead {
+  max-width: 680px;
+  font-size: 16px !important;
+}
+.detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0 26px;
+}
+.detail-meta span {
+  padding: 7px 11px;
+  border: 1px solid rgba(0, 245, 138, .22);
+  border-radius: 30px;
+  background: rgba(0, 245, 138, .06);
+  color: #baffd9;
+  font-size: 11px;
+}
+.detail-list {
+  padding-left: 22px;
+}
+.detail-list li {
+  padding: 4px 0 4px 5px;
+}
+.detail-faq {
+  display: grid;
+  gap: 9px;
+}
+.detail-faq details {
+  padding: 14px 16px;
+  border: 1px solid rgba(0, 245, 138, .16);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .025);
+}
+.detail-faq summary {
+  color: #eafff3;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.detail-faq details p {
+  margin: 10px 0 0;
+}
+.detail-action {
+  display: inline-flex;
+  margin-top: 26px;
+  text-decoration: none;
+}
+.lesson-grid,
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+.lesson-item,
+.achievement-badge {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  min-height: 58px;
+  padding: 13px;
+  border: 1px solid rgba(0, 245, 138, .15);
+  border-radius: 9px;
+  background: rgba(0, 245, 138, .035);
+  color: #d9eee3;
+  font-size: 12px;
+  line-height: 1.55;
+}
+.lesson-item b,
+.achievement-badge b {
+  color: var(--green-light);
+  font-size: 11px;
+}
+.detail-note {
+  margin: 16px 0;
+  color: #91a99b !important;
+  font-size: 12px !important;
+}
+.code-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+.code-tabs button,
+.code-example-top button {
+  padding: 8px 11px;
+  border: 1px solid rgba(0, 245, 138, .2);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, .035);
+  color: #b9c9c0;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+.code-tabs button.active {
+  border-color: var(--green);
+  background: rgba(0, 245, 138, .12);
+  color: var(--green-light);
+}
+.code-example {
+  overflow: hidden;
+  border: 1px solid rgba(0, 245, 138, .2);
+  border-radius: 10px;
+  background: #010604;
+}
+.code-example-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(0, 245, 138, .15);
+  color: var(--green-light);
+  font-size: 11px;
+}
+.code-example pre {
+  overflow-x: auto;
+  margin: 0;
+  padding: 18px;
+  color: #d5f6e3;
+  font: 12px/1.7 Consolas, 'Courier New', monospace;
+  tab-size: 4;
+}
+.google-profile-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 22px 0;
+  padding: 17px;
+  border: 1px solid rgba(0, 245, 138, .25);
+  border-radius: 10px;
+  background: rgba(0, 245, 138, .06);
+}
+.google-profile-card div {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+.google-profile-card b {
+  color: var(--green-light);
+  font-size: 10px;
+  letter-spacing: .12em;
+}
+.google-profile-card code {
+  overflow-wrap: anywhere;
+  color: #e4fff0;
+  font-size: 12px;
+}
+.google-profile-card a {
+  color: var(--green-light);
+  font-size: 11px;
+  font-weight: 800;
+  text-decoration: none;
+}
+.achievement-badge {
+  min-height: 66px;
+}
+@keyframes detailFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (max-width: 600px) {
+  .detail-backdrop {
+    align-items: flex-end;
+    padding: 8px;
+  }
+  .detail-modal {
+    max-height: 94vh;
+    padding: 24px 18px;
+    border-radius: 15px;
+  }
+  .lesson-grid,
+  .badge-grid {
+    grid-template-columns: 1fr;
+  }
+  .contact-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .contact-actions a {
+    width: 100%;
+    text-align: center;
+  }
+}

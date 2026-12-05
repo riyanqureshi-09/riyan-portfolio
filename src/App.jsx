@@ -1,4 +1,5 @@
 
+
 import { useEffect, useRef, useState } from 'react';
 import './App.css';
 
@@ -9,6 +10,7 @@ const skills = [
   ['⚛', 'React'],
   ['🔥', 'Firebase'],
   ['◉', 'Git & GitHub'],
+  ['☁', 'Google Skills'],
 ];
 
 const projects = [
@@ -21,7 +23,6 @@ const projects = [
     technologies: ['React', 'Firebase', 'Leaflet'],
     icon: '◉',
     status: 'IN DEVELOPMENT',
-    link: 'https://cerulean-platypus-fb2d55.netlify.app',
   },
   {
     number: '02',
@@ -32,7 +33,7 @@ const projects = [
     technologies: ['C', 'GCC', 'VS Code'],
     icon: '</>',
     status: 'LEARNING',
-  }
+  },
 ];
 
 const navigation = [
@@ -252,13 +253,147 @@ function DeveloperCard() {
     </div>
   );
 }
+const cPrograms = [
+  {
+    title: 'Even or Odd',
+    topic: 'Conditions',
+    code: `#include <stdio.h>\n\nint main(void) {\n    int number;\n    printf("Enter a number: ");\n    scanf("%d", &number);\n\n    if (number % 2 == 0)\n        printf("Even number\\n");\n    else\n        printf("Odd number\\n");\n\n    return 0;\n}`,
+  },
+  {
+    title: 'Factorial using a loop',
+    topic: 'Loops',
+    code: `#include <stdio.h>\n\nint main(void) {\n    int n, i;\n    unsigned long long factorial = 1;\n\n    printf("Enter a number: ");\n    scanf("%d", &n);\n\n    for (i = 1; i <= n; i++)\n        factorial *= i;\n\n    printf("Factorial = %llu\\n", factorial);\n    return 0;\n}`,
+  },
+  {
+    title: 'Prime number checker',
+    topic: 'Loops + Conditions',
+    code: `#include <stdio.h>\n\nint main(void) {\n    int n, i, isPrime = 1;\n    printf("Enter a number: ");\n    scanf("%d", &n);\n\n    if (n <= 1) isPrime = 0;\n    for (i = 2; i * i <= n; i++) {\n        if (n % i == 0) {\n            isPrime = 0;\n            break;\n        }\n    }\n\n    printf(isPrime ? "Prime\\n" : "Not prime\\n");\n    return 0;\n}`,
+  },
+  {
+    title: 'Function-based calculator',
+    topic: 'Functions',
+    code: `#include <stdio.h>\n\nint add(int a, int b) {\n    return a + b;\n}\n\nint main(void) {\n    int x, y;\n    printf("Enter two numbers: ");\n    scanf("%d %d", &x, &y);\n    printf("Sum = %d\\n", add(x, y));\n    return 0;\n}`,
+  },
+];
+
+const googleBadges = [
+  'The Basics of Google Cloud Compute',
+  'Configure Service Accounts and IAM Roles for Google Cloud',
+  'Implement Speech and Language Solutions with Pre-trained APIs',
+  'Explore Generative AI in Agent Platform',
+  'Using the Google Cloud Speech API',
+  'Store, Process, and Manage Data on Google Cloud – Console',
+  'Build a Website on Google Cloud',
+  'Create Your First Gemini Enterprise Application',
+  'Analyze Images with the Cloud Vision API',
+  'Develop AI-Powered Prototypes in Google AI Studio',
+];
+
+function DetailModal({ panel, onClose }) {
+  const [activeCode, setActiveCode] = useState(0);
+
+  useEffect(() => {
+    if (!panel) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const handleKey = (event) => {
+      if (event.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKey);
+    };
+  }, [panel, onClose]);
+
+  if (!panel) return null;
+
+  return (
+    <div className="detail-backdrop" onMouseDown={(event) => {
+      if (event.target === event.currentTarget) onClose();
+    }}>
+      <section className="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+        <button className="detail-close" type="button" onClick={onClose} aria-label="Close details">×</button>
+
+        {panel === 'messmeter' && (
+          <>
+            <span className="section-label">PROJECT / 01</span>
+            <h2 id="detail-title">MESS<span> METER.</span></h2>
+            <p className="detail-lead">A student-focused crowd reporting platform that helps people understand how busy the college mess is before they visit.</p>
+            <div className="detail-meta"><span>React</span><span>Firebase Firestore</span><span>Leaflet</span></div>
+            <h3>THE PROBLEM</h3>
+            <p>Students may reach the mess without knowing whether it is quiet, moderately busy or crowded. MessMeter is designed to make that information easier to access.</p>
+            <h3>HOW IT WORKS</h3>
+            <ol className="detail-list">
+              <li>Students open the map-based interface.</li>
+              <li>They can report the current crowd level.</li>
+              <li>The app uses Firebase to store and share crowd reports.</li>
+              <li>Other students can check the reported occupancy before heading over.</li>
+            </ol>
+            <h3>QUICK Q&amp;A</h3>
+            <div className="detail-faq">
+              <details open><summary>What is MessMeter?</summary><p>A crowd-awareness web app for students to check and report mess occupancy.</p></details>
+              <details><summary>Why did you build it?</summary><p>To address a familiar campus problem: not knowing how crowded the mess is before arriving.</p></details>
+              <details><summary>Which technologies are used?</summary><p>React for the interface, Firebase Firestore for data, and Leaflet for the map.</p></details>
+              <details><summary>What is your role?</summary><p>I am developing the interface and working on the crowd-reporting and location-based experience.</p></details>
+              <details><summary>Is it finished?</summary><p>It is an ongoing project. Features and testing are still being improved.</p></details>
+            </div>
+            <a className="button-primary detail-action" href="https://cerulean-platypus-fb2d55.netlify.app" target="_blank" rel="noreferrer">VISIT LIVE PROJECT ↗</a>
+          </>
+        )}
+
+        {panel === 'c' && (
+          <>
+            <span className="section-label">LEARNING JOURNEY / 02</span>
+            <h2 id="detail-title">C PROGRAMMING<span>.</span></h2>
+            <p className="detail-lead">My journey learning C from the fundamentals, practising logic and building confidence with problem solving.</p>
+            <h3>COMPLETED FOUNDATIONS</h3>
+            <div className="lesson-grid">
+              {['Program structure & header files', 'printf() and scanf()', 'Variables & data types', 'Operators & expressions', 'if, else & switch', 'for, while & do-while loops'].map((lesson, index) => (
+                <div className="lesson-item" key={lesson}><b>{String(index + 1).padStart(2, '0')}</b><span>{lesson}</span></div>
+              ))}
+            </div>
+            <h3>CURRENTLY LEARNING</h3>
+            <div className="lesson-grid"><div className="lesson-item"><b>07</b><span>Functions — learning and practising</span></div></div>
+            <h3>UP NEXT</h3>
+            <p>Arrays, pointers, recursion and file handling.</p>
+            <p className="detail-note">The examples below are practice programs prepared to demonstrate the concepts. They are illustrative examples, not claims that every program was previously submitted as original coursework.</p>
+            <h3>PROGRAMMING SHOWCASE</h3>
+            <div className="code-tabs">
+              {cPrograms.map((program, index) => <button type="button" key={program.title} className={activeCode === index ? 'active' : ''} onClick={() => setActiveCode(index)}>{program.title}</button>)}
+            </div>
+            <div className="code-example"><div className="code-example-top"><span>{cPrograms[activeCode].topic}</span><button type="button" onClick={() => navigator.clipboard?.writeText(cPrograms[activeCode].code)}>COPY CODE</button></div><pre><code>{cPrograms[activeCode].code}</code></pre></div>
+            <p className="detail-note">Written in C and suitable for compiling with GCC.</p>
+          </>
+        )}
+
+        {panel === 'google' && (
+          <>
+            <span className="section-label">CLOUD LEARNING / 03</span>
+            <h2 id="detail-title">GOOGLE CLOUD<span> SKILLS.</span></h2>
+            <p className="detail-lead">Google Cloud Skills Boost is a learning platform where learners build practical cloud and AI skills through guided courses, hands-on labs and skill badges.</p>
+            <div className="google-profile-card"><div><b>PUBLIC PROFILE ID</b><code>9af592bb-3995-46f2-9d41-7fa5d9b19556</code></div><a href="https://www.skills.google/public_profiles/9af592bb-3995-46f2-9d41-7fa5d9b19556" target="_blank" rel="noreferrer">VIEW VERIFIED PROFILE ↗</a></div>
+            <h3>LEARNING HIGHLIGHTS</h3>
+            <p>Hands-on learning across Google Cloud fundamentals, IAM, APIs, speech, computer vision, Gemini and generative AI.</p>
+            <h3>COMPLETED BADGES</h3>
+            <div className="badge-grid">{googleBadges.map((badge, index) => <div className="achievement-badge" key={badge}><b>{String(index + 1).padStart(2, '0')}</b><span>{badge}</span></div>)}</div>
+            <p className="detail-note">Open the public profile above to verify the current badge list and completion status.</p>
+          </>
+        )}
+      </section>
+    </div>
+  );
+}
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activePanel, setActivePanel] = useState(null);
 
   useEffect(() => {
     const closeOnEscape = (event) => {
       if (event.key === 'Escape') {
         setMenuOpen(false);
+        setActivePanel(null);
       }
     };
 
@@ -428,10 +563,10 @@ function App() {
 
         <div className="skills-list">
           {skills.map(([icon, name]) => (
-           <div className="skill-chip" key={name}>
+           <button type="button" className="skill-chip" key={name} onClick={() => { if (name === 'C Programming') setActivePanel('c'); if (name === 'Google Skills') setActivePanel('google'); }} aria-label={name === 'C Programming' || name === 'Google Skills' ? `Open ${name} details` : name}>
               <span>{icon}</span>
               <span>{name}</span>
-         </div>
+         </button>
           ))}
         </div>
       </section>
@@ -447,7 +582,7 @@ function App() {
 
           <div className="project-grid">
             {projects.map((project) => (
-              <article className="project-card" key={project.number}>
+              <button type="button" className="project-card" key={project.number} onClick={() => setActivePanel(project.name === 'MessMeter' ? 'messmeter' : 'c')} aria-label={`View ${project.name} details`}>
                 <div className="project-top">
                   <span><b>{project.number}</b>　{project.category}</span>
                   <span className="project-status"><i />{project.status}</span>
@@ -464,19 +599,9 @@ function App() {
                       ))}
                     </div>
                   </div>
-                 {project.link && (
-                <a
-                   href={project.link}
-                   className="project-arrow"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   aria-label={`Open ${project.name}`}
-                >
-                 ↗
-               </a>
-)}
+                  <span className="project-arrow">↗</span>
                 </div>
-              </article>
+              </button>
             ))}
           </div>
         </div>
@@ -491,10 +616,13 @@ function App() {
 
         <p>Have an idea, a project or just want to connect?</p>
 
-        <a href="mailto:qureshiriyan595@gmail.com" className="button-primary">
-          SAY HELLO ↗
-        </a>
+        <div className="contact-actions">
+          <a href="mailto:qureshiriyan595@gmail.com" className="button-primary">SAY HELLO ↗</a>
+          <a href="https://www.linkedin.com/in/riyan-qureshi-9292b539b/" className="button-outline linkedin-button" target="_blank" rel="noreferrer">LINKEDIN PROFILE ↗</a>
+        </div>
       </section>
+
+      <DetailModal panel={activePanel} onClose={() => setActivePanel(null)} />
 
       {/* FOOTER */}
       <footer className="footer">
