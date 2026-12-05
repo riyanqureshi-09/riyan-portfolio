@@ -294,12 +294,16 @@ function DetailModal({ panel, onClose }) {
 
   useEffect(() => {
     if (!panel) return;
+
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+
     const handleKey = (event) => {
       if (event.key === 'Escape') onClose();
     };
+
     window.addEventListener('keydown', handleKey);
+
     return () => {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', handleKey);
@@ -309,81 +313,325 @@ function DetailModal({ panel, onClose }) {
   if (!panel) return null;
 
   return (
-    <div className="detail-backdrop" onMouseDown={(event) => {
-      if (event.target === event.currentTarget) onClose();
-    }}>
-      <section className="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title">
-        <button className="detail-close" type="button" onClick={onClose} aria-label="Close details">×</button>
+    <div
+      className="detail-backdrop"
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      <section
+        className="detail-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="detail-title"
+      >
+        <button
+          className="detail-close"
+          type="button"
+          onClick={onClose}
+          aria-label="Close details"
+        >
+          ×
+        </button>
 
+        {/* MESSMETER PROJECT */}
         {panel === 'messmeter' && (
           <>
-            <span className="section-label">PROJECT / 01</span>
-            <h2 id="detail-title">MESS<span> METER.</span></h2>
-            <p className="detail-lead">A student-focused crowd reporting platform that helps people understand how busy the college mess is before they visit.</p>
-            <div className="detail-meta"><span>React</span><span>Firebase Firestore</span><span>Leaflet</span></div>
-            <h3>THE PROBLEM</h3>
-            <p>Students may reach the mess without knowing whether it is quiet, moderately busy or crowded. MessMeter is designed to make that information easier to access.</p>
-            <h3>HOW IT WORKS</h3>
-            <ol className="detail-list">
-              <li>Students open the map-based interface.</li>
-              <li>They can report the current crowd level.</li>
-              <li>The app uses Firebase to store and share crowd reports.</li>
-              <li>Other students can check the reported occupancy before heading over.</li>
-            </ol>
-            <h3>QUICK Q&amp;A</h3>
-            <div className="detail-faq">
-              <details open><summary>What is MessMeter?</summary><p>A crowd-awareness web app for students to check and report mess occupancy.</p></details>
-              <details><summary>Why did you build it?</summary><p>To address a familiar campus problem: not knowing how crowded the mess is before arriving.</p></details>
-              <details><summary>Which technologies are used?</summary><p>React for the interface, Firebase Firestore for data, and Leaflet for the map.</p></details>
-              <details><summary>What is your role?</summary><p>I am developing the interface and working on the crowd-reporting and location-based experience.</p></details>
-              <details><summary>Is it finished?</summary><p>It is an ongoing project. Features and testing are still being improved.</p></details>
-            </div>
-            <a className="button-primary detail-action" href="https://cerulean-platypus-fb2d55.netlify.app" target="_blank" rel="noreferrer">VISIT LIVE PROJECT ↗</a>
-          </>
-        )}
+            <span className="section-label">
+              PROJECT / 01 — CASE STUDY
+            </span>
 
-        {panel === 'c' && (
-          <>
-            <span className="section-label">LEARNING JOURNEY / 02</span>
-            <h2 id="detail-title">C PROGRAMMING<span>.</span></h2>
-            <p className="detail-lead">My journey learning C from the fundamentals, practising logic and building confidence with problem solving.</p>
-            <h3>COMPLETED FOUNDATIONS</h3>
+            <h2 id="detail-title">
+              MESS<span> METER.</span>
+            </h2>
+
+            <p className="detail-lead">
+              Know the crowd. Save your time. A student-focused
+              crowd-awareness platform designed to help students
+              check mess occupancy before visiting.
+            </p>
+
+            <div className="detail-meta">
+              <span>React</span>
+              <span>JavaScript</span>
+              <span>Firebase</span>
+              <span>Cloud Firestore</span>
+              <span>Leaflet</span>
+              <span>CSS</span>
+            </div>
+
+            <h3>01 / PROJECT OVERVIEW</h3>
+            <p>
+              MessMeter is a web application designed to help
+              college students understand how crowded their mess
+              is before visiting. Students can explore an
+              interactive map, submit crowd-level reports and
+              view reports shared by other users.
+            </p>
+
+            <h3>02 / THE PROBLEM</h3>
+            <p>
+              Students often visit the college mess without
+              knowing how crowded it is. This can lead to
+              unnecessary waiting and inconvenience,
+              especially during busy meal hours.
+            </p>
+
+            <h3>03 / OUR SOLUTION</h3>
+            <p>
+              MessMeter provides a map-based platform where
+              students can report the current crowd level and
+              view crowd information shared by other students,
+              helping them make better decisions before visiting.
+            </p>
+
+            <h3>04 / HOW IT WORKS</h3>
+            <ol className="detail-list">
+              <li>Students open the MessMeter interactive map.</li>
+              <li>They select a crowd level: Low, Moderate or High.</li>
+              <li>Their crowd report is stored in Firebase Cloud Firestore.</li>
+              <li>Other users can view the submitted crowd reports.</li>
+            </ol>
+
+            <h3>05 / KEY FEATURES</h3>
             <div className="lesson-grid">
-              {['Program structure & header files', 'printf() and scanf()', 'Variables & data types', 'Operators & expressions', 'if, else & switch', 'for, while & do-while loops'].map((lesson, index) => (
-                <div className="lesson-item" key={lesson}><b>{String(index + 1).padStart(2, '0')}</b><span>{lesson}</span></div>
+              {[
+                'Interactive map powered by Leaflet',
+                'Three crowd levels: Low, Moderate and High',
+                'Crowd reports stored in Firebase Cloud Firestore',
+                'Crowd reports visible to other users',
+              ].map((feature, index) => (
+                <div className="lesson-item" key={feature}>
+                  <b>{String(index + 1).padStart(2, '0')}</b>
+                  <span>{feature}</span>
+                </div>
               ))}
             </div>
-            <h3>CURRENTLY LEARNING</h3>
-            <div className="lesson-grid"><div className="lesson-item"><b>07</b><span>Functions — learning and practising</span></div></div>
-            <h3>UP NEXT</h3>
-            <p>Arrays, pointers, recursion and file handling.</p>
-            <p className="detail-note">The examples below are practice programs prepared to demonstrate the concepts. They are illustrative examples, not claims that every program was previously submitted as original coursework.</p>
-            <h3>PROGRAMMING SHOWCASE</h3>
-            <div className="code-tabs">
-              {cPrograms.map((program, index) => <button type="button" key={program.title} className={activeCode === index ? 'active' : ''} onClick={() => setActiveCode(index)}>{program.title}</button>)}
+
+            <h3>06 / CURRENTLY IN DEVELOPMENT</h3>
+            <div className="detail-faq">
+              <details>
+                <summary>Automatic location detection</summary>
+                <p>
+                  Developing location detection to identify a
+                  user's current position and improve the
+                  location-based experience.
+                </p>
+              </details>
+
+              <details>
+                <summary>Mess-area location restriction</summary>
+                <p>
+                  Working on restricting crowd reporting to
+                  users within the designated mess area.
+                </p>
+              </details>
+
+              <details>
+                <summary>Automatic crowd-status updates</summary>
+                <p>
+                  Exploring ways to keep crowd information
+                  updated with less dependence on repeated
+                  manual reporting.
+                </p>
+              </details>
             </div>
-            <div className="code-example"><div className="code-example-top"><span>{cPrograms[activeCode].topic}</span><button type="button" onClick={() => navigator.clipboard?.writeText(cPrograms[activeCode].code)}>COPY CODE</button></div><pre><code>{cPrograms[activeCode].code}</code></pre></div>
-            <p className="detail-note">Written in C and suitable for compiling with GCC.</p>
+
+            <h3>07 / TECHNOLOGY STACK</h3>
+            <div className="detail-meta">
+              <span>React — Frontend</span>
+              <span>JavaScript — Application logic</span>
+              <span>Firebase — Backend platform</span>
+              <span>Cloud Firestore — Database</span>
+              <span>Leaflet — Interactive mapping</span>
+              <span>CSS — Styling</span>
+            </div>
+
+            <h3>08 / CHALLENGES &amp; LEARNINGS</h3>
+            <p>
+              Building MessMeter is helping me understand how
+              frontend applications connect with cloud databases,
+              how interactive maps work and how to develop
+              practical solutions for real-world campus problems.
+            </p>
+
+            <h3>09 / PROJECT STATUS</h3>
+            <p className="detail-note">
+              MessMeter is an ongoing project. The core map and
+              crowd-reporting functionality is working. Automatic
+              location detection, mess-area restrictions and
+              automatic crowd-status updates are currently
+              under development.
+            </p>
+
+            <a
+              className="button-primary detail-action"
+              href="https://cerulean-platypus-fb2d55.netlify.app"
+              target="_blank"
+              rel="noreferrer"
+            >
+              VISIT LIVE PROJECT ↗
+            </a>
           </>
         )}
 
+        {/* C PROGRAMMING */}
+        {panel === 'c' && (
+          <>
+            <span className="section-label">
+              LEARNING JOURNEY / 02
+            </span>
+
+            <h2 id="detail-title">
+              C PROGRAMMING<span>.</span>
+            </h2>
+
+            <p className="detail-lead">
+              My journey learning C from the fundamentals,
+              practising logic and building confidence with
+              problem solving.
+            </p>
+
+            <h3>COMPLETED FOUNDATIONS</h3>
+
+            <div className="lesson-grid">
+              {[
+                'Program structure & header files',
+                'printf() and scanf()',
+                'Variables & data types',
+                'Operators & expressions',
+                'if, else & switch',
+                'for, while & do-while loops',
+              ].map((lesson, index) => (
+                <div className="lesson-item" key={lesson}>
+                  <b>{String(index + 1).padStart(2, '0')}</b>
+                  <span>{lesson}</span>
+                </div>
+              ))}
+            </div>
+
+            <h3>CURRENTLY LEARNING</h3>
+            <div className="lesson-grid">
+              <div className="lesson-item">
+                <b>07</b>
+                <span>Functions — learning and practising</span>
+              </div>
+            </div>
+
+            <h3>UP NEXT</h3>
+            <p>Arrays, pointers, recursion and file handling.</p>
+
+            <p className="detail-note">
+              The examples below are practice programs prepared
+              to demonstrate the concepts. They are illustrative
+              examples, not claims that every program was
+              previously submitted as original coursework.
+            </p>
+
+            <h3>PROGRAMMING SHOWCASE</h3>
+
+            <div className="code-tabs">
+              {cPrograms.map((program, index) => (
+                <button
+                  type="button"
+                  key={program.title}
+                  className={activeCode === index ? 'active' : ''}
+                  onClick={() => setActiveCode(index)}
+                >
+                  {program.title}
+                </button>
+              ))}
+            </div>
+
+            <div className="code-example">
+              <div className="code-example-top">
+                <span>{cPrograms[activeCode].topic}</span>
+                <button
+                  type="button"
+                  onClick={() =>
+                    navigator.clipboard?.writeText(
+                      cPrograms[activeCode].code
+                    )
+                  }
+                >
+                  COPY CODE
+                </button>
+              </div>
+
+              <pre>
+                <code>{cPrograms[activeCode].code}</code>
+              </pre>
+            </div>
+
+            <p className="detail-note">
+              Written in C and suitable for compiling with GCC.
+            </p>
+          </>
+        )}
+
+        {/* GOOGLE CLOUD SKILLS */}
         {panel === 'google' && (
           <>
-            <span className="section-label">CLOUD LEARNING / 03</span>
-            <h2 id="detail-title">GOOGLE CLOUD<span> SKILLS.</span></h2>
-            <p className="detail-lead">Google Cloud Skills Boost is a learning platform where learners build practical cloud and AI skills through guided courses, hands-on labs and skill badges.</p>
-            <div className="google-profile-card"><div><b>PUBLIC PROFILE ID</b><code>9af592bb-3995-46f2-9d41-7fa5d9b19556</code></div><a href="https://www.skills.google/public_profiles/9af592bb-3995-46f2-9d41-7fa5d9b19556" target="_blank" rel="noreferrer">VIEW VERIFIED PROFILE ↗</a></div>
+            <span className="section-label">
+              CLOUD LEARNING / 03
+            </span>
+
+            <h2 id="detail-title">
+              GOOGLE CLOUD<span> SKILLS.</span>
+            </h2>
+
+            <p className="detail-lead">
+              Google Cloud Skills Boost is a learning platform
+              where learners build practical cloud and AI skills
+              through guided courses, hands-on labs and skill badges.
+            </p>
+
+            <div className="google-profile-card">
+              <div>
+                <b>PUBLIC PROFILE ID</b>
+                <code>
+                  9af592bb-3995-46f2-9d41-7fa5d9b19556
+                </code>
+              </div>
+
+              <a
+                href="https://www.skills.google/public_profiles/9af592bb-3995-46f2-9d41-7fa5d9b19556"
+                target="_blank"
+                rel="noreferrer"
+              >
+                VIEW VERIFIED PROFILE ↗
+              </a>
+            </div>
+
             <h3>LEARNING HIGHLIGHTS</h3>
-            <p>Hands-on learning across Google Cloud fundamentals, IAM, APIs, speech, computer vision, Gemini and generative AI.</p>
+            <p>
+              Hands-on learning across Google Cloud fundamentals,
+              IAM, APIs, speech, computer vision, Gemini and
+              generative AI.
+            </p>
+
             <h3>COMPLETED BADGES</h3>
-            <div className="badge-grid">{googleBadges.map((badge, index) => <div className="achievement-badge" key={badge}><b>{String(index + 1).padStart(2, '0')}</b><span>{badge}</span></div>)}</div>
-            <p className="detail-note">Open the public profile above to verify the current badge list and completion status.</p>
+
+            <div className="badge-grid">
+              {googleBadges.map((badge, index) => (
+                <div className="achievement-badge" key={badge}>
+                  <b>{String(index + 1).padStart(2, '0')}</b>
+                  <span>{badge}</span>
+                </div>
+              ))}
+            </div>
+
+            <p className="detail-note">
+              Open the public profile above to verify the current
+              badge list and completion status.
+            </p>
           </>
         )}
       </section>
     </div>
   );
 }
+
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
